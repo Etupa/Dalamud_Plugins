@@ -59,5 +59,27 @@
     "DownloadLinkInstall": "https://github.com/Etupa/Dalamud_Plugins/releases/latest/download/ScreenPresetSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Etupa/Dalamud_Plugins/releases/latest/download/ScreenPresetSwitcher.zip",
     "DownloadLinkTesting": "https://github.com/Etupa/Dalamud_Plugins/releases/latest/download/ScreenPresetSwitcher.zip"
+  },
+  {
+    "Author": "Etupa",
+    "Name": "JustDance",
+    "Punchline": "Lightweight Penumbra dance browser and player.",
+    "Description": "Scans a user-selected Penumbra folder, bridges directly to each mod's current Penumbra settings, groups Start + Loop animations, and toggles mod music settings via Penumbra.",
+    "Tags": [
+      "penumbra",
+      "dance",
+      "animation",
+      "pap",
+      "emote"
+    ],
+    "InternalName": "JustDance",
+    "AssemblyVersion": "1.1.0.0",
+    "RepoUrl": "https://github.com/Etupa/JustDance",
+    "ApplicableVersion": "any",
+    "DalamudApiLevel": 15,
+    "IconUrl": "https://raw.githubusercontent.com/Etupa/JustDance/master/icon.png",
+    "DownloadLinkInstall": "https://github.com/Etupa/Dalamud_Plugins/releases/latest/download/JustDance.zip",
+    "DownloadLinkUpdate": "https://github.com/Etupa/Dalamud_Plugins/releases/latest/download/JustDance.zip",
+    "DownloadLinkTesting": "https://github.com/Etupa/Dalamud_Plugins/releases/latest/download/JustDance.zip"
   }
 ]

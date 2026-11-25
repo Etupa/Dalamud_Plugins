@@ -7,3 +7,6 @@
 [submodule "ScreenPresetSwitcher"]
 	path = ScreenPresetSwitcher
 	url = https://github.com/Etupa/ScreenPresetSwitcher.git
+[submodule "JustDance"]
+	path = JustDance
+	url = https://github.com/Etupa/JustDance.git

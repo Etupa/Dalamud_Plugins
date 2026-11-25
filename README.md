@@ -6,6 +6,7 @@ A consolidated repository for all my Dalamud plugins.
 - **EmoteGrid**: Scalable ImGui grid for emotes.
 - **Nameplate Toggle**: Quick toggle for nameplate presets.
 - **Screen Preset Switcher**: Switch screen resolutions and target monitors using presets and hotkeys.
+- **JustDance**: Lightweight Penumbra dance browser and player.
 
 ## Installation
 Add the following URL to your Dalamud Plugin Repositories:

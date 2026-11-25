@@ -68,17 +68,23 @@ jobs:
           $currScreen = ($currJson | Where-Object { $_.InternalName -eq 'ScreenPresetSwitcher' }).AssemblyVersion
           $screenChanged = ($force -or ($currScreen -ne $null -and $currScreen -ne $prevScreen))
 
-          $anyChanged = ($emoteChanged -or $nameplateChanged -or $screenChanged)
+          $prevJustDance = ($prevJson | Where-Object { $_.InternalName -eq 'JustDance' }).AssemblyVersion
+          $currJustDance = ($currJson | Where-Object { $_.InternalName -eq 'JustDance' }).AssemblyVersion
+          $justDanceChanged = ($force -or ($currJustDance -ne $null -and $currJustDance -ne $prevJustDance))
+
+          $anyChanged = ($emoteChanged -or $nameplateChanged -or $screenChanged -or $justDanceChanged)
 
           Write-Host "Force Build: $force"
           Write-Host "EmoteGrid Version: $prevEmote -> $currEmote (Changed: $emoteChanged)"
           Write-Host "NameplateToggle Version: $prevNameplate -> $currNameplate (Changed: $nameplateChanged)"
           Write-Host "ScreenPresetSwitcher Version: $prevScreen -> $currScreen (Changed: $screenChanged)"
+          Write-Host "JustDance Version: $prevJustDance -> $currJustDance (Changed: $justDanceChanged)"
           Write-Host "Any Plugin Changed: $anyChanged"
 
           "emotegrid_changed=$($emoteChanged.ToString().ToLower())" >> $env:GITHUB_OUTPUT
           "nameplatetoggle_changed=$($nameplateChanged.ToString().ToLower())" >> $env:GITHUB_OUTPUT
           "screenpresetswitcher_changed=$($screenChanged.ToString().ToLower())" >> $env:GITHUB_OUTPUT
+          "justdance_changed=$($justDanceChanged.ToString().ToLower())" >> $env:GITHUB_OUTPUT
           "any_changed=$($anyChanged.ToString().ToLower())" >> $env:GITHUB_OUTPUT
 
       - name: Setup .NET
@@ -105,17 +111,23 @@ jobs:
         if: steps.check_version.outputs.screenpresetswitcher_changed == 'true' || github.event_name == 'pull_request'
         run: dotnet build ScreenPresetSwitcher/ScreenPresetSwitcher.csproj -c Release --output ./artifacts/ScreenPresetSwitcher
 
+      - name: Build JustDance
+        if: steps.check_version.outputs.justdance_changed == 'true' || github.event_name == 'pull_request'
+        run: dotnet build JustDance/JustDance.csproj -c Release --output ./artifacts/JustDance
+
       - name: Zip Plugins
         if: steps.check_version.outputs.any_changed == 'true' || github.event_name == 'pull_request'
+        shell: pwsh
         run: |
-          if (Test-Path "./artifacts/EmoteGrid") {
-            Compress-Archive -Path ./artifacts/EmoteGrid/* -DestinationPath ./artifacts/EmoteGrid.zip -Force
-          }
-          if (Test-Path "./artifacts/NameplateToggle") {
-            Compress-Archive -Path ./artifacts/NameplateToggle/* -DestinationPath ./artifacts/NameplateToggle.zip -Force
-          }
-          if (Test-Path "./artifacts/ScreenPresetSwitcher") {
-            Compress-Archive -Path ./artifacts/ScreenPresetSwitcher/* -DestinationPath ./artifacts/ScreenPresetSwitcher.zip -Force
+          foreach ($name in @("EmoteGrid", "NameplateToggle", "ScreenPresetSwitcher", "JustDance")) {
+            $sdkZip = "./artifacts/$name/$name/latest.zip"
+            $outDir = "./artifacts/$name"
+            $destZip = "./artifacts/$name.zip"
+            if (Test-Path $sdkZip) {
+              Copy-Item $sdkZip $destZip -Force
+            } elseif (Test-Path $outDir) {
+              Compress-Archive -Path "$outDir/*" -DestinationPath $destZip -Force
+            }
           }
 
       - name: Release Plugins
