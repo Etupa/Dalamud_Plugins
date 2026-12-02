@@ -73,7 +73,7 @@
       "emote"
     ],
     "InternalName": "JustDance",
-    "AssemblyVersion": "1.1.0.0",
+    "AssemblyVersion": "1.1.1.0",
     "RepoUrl": "https://github.com/Etupa/JustDance",
     "ApplicableVersion": "any",
     "DalamudApiLevel": 15,
