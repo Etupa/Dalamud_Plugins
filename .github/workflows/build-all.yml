@@ -72,19 +72,25 @@ jobs:
           $currJustDance = ($currJson | Where-Object { $_.InternalName -eq 'JustDance' }).AssemblyVersion
           $justDanceChanged = ($force -or ($currJustDance -ne $null -and $currJustDance -ne $prevJustDance))
 
-          $anyChanged = ($emoteChanged -or $nameplateChanged -or $screenChanged -or $justDanceChanged)
+          $prevFrenchNpc = ($prevJson | Where-Object { $_.InternalName -eq 'FrenchNPC' }).AssemblyVersion
+          $currFrenchNpc = ($currJson | Where-Object { $_.InternalName -eq 'FrenchNPC' }).AssemblyVersion
+          $frenchNpcChanged = ($force -or ($currFrenchNpc -ne $null -and $currFrenchNpc -ne $prevFrenchNpc))
+
+          $anyChanged = ($emoteChanged -or $nameplateChanged -or $screenChanged -or $justDanceChanged -or $frenchNpcChanged)
 
           Write-Host "Force Build: $force"
           Write-Host "EmoteGrid Version: $prevEmote -> $currEmote (Changed: $emoteChanged)"
           Write-Host "NameplateToggle Version: $prevNameplate -> $currNameplate (Changed: $nameplateChanged)"
           Write-Host "ScreenPresetSwitcher Version: $prevScreen -> $currScreen (Changed: $screenChanged)"
           Write-Host "JustDance Version: $prevJustDance -> $currJustDance (Changed: $justDanceChanged)"
+          Write-Host "FrenchNPC Version: $prevFrenchNpc -> $currFrenchNpc (Changed: $frenchNpcChanged)"
           Write-Host "Any Plugin Changed: $anyChanged"
 
           "emotegrid_changed=$($emoteChanged.ToString().ToLower())" >> $env:GITHUB_OUTPUT
           "nameplatetoggle_changed=$($nameplateChanged.ToString().ToLower())" >> $env:GITHUB_OUTPUT
           "screenpresetswitcher_changed=$($screenChanged.ToString().ToLower())" >> $env:GITHUB_OUTPUT
           "justdance_changed=$($justDanceChanged.ToString().ToLower())" >> $env:GITHUB_OUTPUT
+          "frenchnpc_changed=$($frenchNpcChanged.ToString().ToLower())" >> $env:GITHUB_OUTPUT
           "any_changed=$($anyChanged.ToString().ToLower())" >> $env:GITHUB_OUTPUT
 
       - name: Setup .NET
@@ -115,11 +121,15 @@ jobs:
         if: steps.check_version.outputs.justdance_changed == 'true' || github.event_name == 'pull_request'
         run: dotnet build JustDance/JustDance.csproj -c Release --output ./artifacts/JustDance
 
+      - name: Build FrenchNPC
+        if: steps.check_version.outputs.frenchnpc_changed == 'true' || github.event_name == 'pull_request'
+        run: dotnet build FrenchNPC/FrenchNPC.csproj -c Release --output ./artifacts/FrenchNPC
+
       - name: Zip Plugins
         if: steps.check_version.outputs.any_changed == 'true' || github.event_name == 'pull_request'
         shell: pwsh
         run: |
-          foreach ($name in @("EmoteGrid", "NameplateToggle", "ScreenPresetSwitcher", "JustDance")) {
+          foreach ($name in @("EmoteGrid", "NameplateToggle", "ScreenPresetSwitcher", "JustDance", "FrenchNPC")) {
             $sdkZip = "./artifacts/$name/$name/latest.zip"
             $outDir = "./artifacts/$name"
             $destZip = "./artifacts/$name.zip"

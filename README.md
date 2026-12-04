@@ -7,6 +7,7 @@ A consolidated repository for all my Dalamud plugins.
 - **Nameplate Toggle**: Quick toggle for nameplate presets.
 - **Screen Preset Switcher**: Switch screen resolutions and target monitors using presets and hotkeys.
 - **JustDance**: Lightweight Penumbra dance browser and player.
+- **FrenchNPC**: Switch all NPC dialogue from English to French without changing any other game text.
 
 ## Installation
 Add the following URL to your Dalamud Plugin Repositories:

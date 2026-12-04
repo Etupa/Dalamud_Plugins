@@ -1,0 +1,16 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+    <PropertyGroup>
+        <Version>1.0.0.0</Version>
+        <TargetFramework>net10.0-windows</TargetFramework>
+        <LangVersion>preview</LangVersion>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <Author>Etupa</Author>
+        <Name>FrenchNPC</Name>
+        <Punchline>Switch all NPC dialogue from English to French without changing any other game text.</Punchline>
+        <Description>Translates NPC dialogue boxes, cutscene subtitles, battle talk, dialogue choices, and overhead speech bubbles from English to French while keeping the rest of the game (items, skills, tooltips, maps, UI) in English.</Description>
+        <Tags>language;french;npc;dialogue;translation</Tags>
+    </PropertyGroup>
+</Project>
